@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Unit Converter — convert length, weight, temperature, volume, area, speed, time and data instantly. Everything runs in your browser.">
+  <title>Unit Converter — Convert anything, instantly</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <span class="badge">📏 Units · No account needed</span>
+      <h1>Unit <span>Converter</span></h1>
+      <p>Convert length, weight, temperature, volume and more — type a number and see the answer instantly. <br><em>Đổi đơn vị đo lường nhanh chóng — nhập số là có kết quả ngay.</em></p>
+      <div class="stats">
+        <div class="stat"><b id="statCategories">8</b><span>categories</span></div>
+        <div class="stat"><b id="statUnits">—</b><span>units included</span></div>
+        <div class="stat"><b id="statDone">0</b><span>conversions done</span></div>
+        <div class="stat"><b id="statLast">—</b><span>last conversion</span></div>
+      </div>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Convert</h2>
+        <div class="tabs" id="categoryTabs" role="tablist" aria-label="Unit category"></div>
+
+        <div class="convert-grid">
+          <div class="field">
+            <label for="amountInput">Amount</label>
+            <input type="number" id="amountInput" value="1" min="0" step="any" inputmode="decimal">
+            <div class="chips">
+              <button type="button" data-amount="1">1</button>
+              <button type="button" data-amount="10">10</button>
+              <button type="button" data-amount="100">100</button>
+              <button type="button" data-amount="1000">1,000</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="fromSelect">From</label>
+            <select id="fromSelect"></select>
+          </div>
+          <button class="btn swap" id="swapBtn" type="button" title="Swap units" aria-label="Swap units">⇄</button>
+          <div class="field">
+            <label for="toSelect">To</label>
+            <select id="toSelect"></select>
+          </div>
+        </div>
+
+        <div class="result-row">
+          <div>
+            <div class="result" id="resultOutput" aria-live="polite">—</div>
+            <p class="muted" id="formulaNote">Pick a category and two units to convert.</p>
+          </div>
+          <button class="btn primary small" id="copyBtn" type="button" disabled>📋 Copy</button>
+        </div>
+        <p class="muted" id="reverseNote"></p>
+      </section>
+
+      <section class="card">
+        <h2>Common conversions</h2>
+        <p class="muted">Tap one to load it into the converter.</p>
+        <div class="presets" id="presetList"></div>
+      </section>
+
+      <section class="card">
+        <h2>Recent conversions</h2>
+        <ul class="history" id="historyList">
+          <li class="muted">Nothing converted yet — your last 5 conversions will show up here.</li>
+        </ul>
+        <button class="btn small" id="clearHistoryBtn" type="button">Clear history</button>
+      </section>
+
+      <section class="card">
+        <h2>Good to know</h2>
+        <ul class="tips">
+          <li>Temperature is converted with the real formulas, not a simple ratio — 0 °C is 32 °F.</li>
+          <li>1 inch is exactly 2.54 cm, 1 pound is exactly 0.45359237 kg, 1 mile is 1.609344 km.</li>
+          <li>Data sizes here use decimal units (1 KB = 1,000 bytes), the way storage is sold.</li>
+          <li>Everything is calculated on your device — no network, no account, nothing leaves your browser.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>All conversions run locally in this browser — nothing is uploaded, saved, or sent anywhere. No account, no API key.</p>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
